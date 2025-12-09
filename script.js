@@ -78,7 +78,6 @@ function init() {
       x: Math.floor(Math.random() * cols),
       y: Math.floor(Math.random() * rows),
     };
-    document.querySelector("#layover").classList.remove("hidden");
   }
   addEventListener("keydown", (e) => {
     let head = null;
@@ -92,6 +91,7 @@ function init() {
       head = { x: snake[0].x - 1, y: snake[0].y };
     }
     if (head.x < 0 || head.x >= rows || head.y < 0 || head.y >= cols) {
+      document.querySelector("#layover").classList.remove("hidden");
       gameOver();
       return;
     }
@@ -99,6 +99,7 @@ function init() {
       for (let i = 1; i < snake.length; i++) {
         const s = snake[i];
         if (s.x === head.x && s.y === head.y) {
+          document.querySelector("#layover").classList.remove("hidden");
           gameOver();
           break;
         }
